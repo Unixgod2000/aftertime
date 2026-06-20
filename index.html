@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aftertime LLC — Secure IT Solutions. Over 30 years of Information Security experience in cloud computing, security, and mobility." />
+  <title>Aftertime LLC — Secure IT Solutions</title>
+
+  <!-- Lato matches the original Google Sites font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Aftertime LLC</a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 id="hero-title" class="hero-title">Aftertime LLC</h1>
+      <p class="hero-subtitle">Secure IT Solutions&thinsp;​for a more secure environment</p>
+      <p class="hero-body">
+        Welcome to Aftertime LLC.&nbsp; We have over 30 years of Information Security experience from desktop
+        support to high-end complex security solution design.&nbsp; We are adept at IT security controls,
+        policy and procedure design, and compliance and regulatory self-audit.
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="services" aria-label="Our services">
+    <div class="services-inner">
+      <div class="services-grid">
+
+        <div class="service-col">
+          <h3>Cloud Computing</h3>
+          <p>We are versed in Microsoft Azure, Amazon Web Services, and Google Cloud.</p>
+        </div>
+
+        <div class="service-col">
+          <h3>Security</h3>
+          <p>
+            We have 30 years of experience working with on-premise system security and storage solutions
+            and have transitioned that knowledge into the latest cloud application, platform, and storage
+            security solutions.
+          </p>
+        </div>
+
+        <div class="service-col">
+          <h3>Mobility</h3>
+          <p>
+            We are versed in mobile device management and the tools, processes, and solutions it takes
+            to protect your data from leaving the electronic boundaries of your organization.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ===================== CTA / CONTACT ===================== -->
+  <section class="cta-section" id="contact" aria-labelledby="cta-heading">
+    <div class="cta-inner">
+      <h2 id="cta-heading" class="cta-heading">Helping you find the right IT solutions.</h2>
+      <p class="cta-body">
+        Whether you need assistance with the confidentiality, integrity, or availability of your data,
+        Aftertime is the place to call.
+      </p>
+      <p class="cta-contact">
+        For more information, contact us at
+        <a href="mailto:Security@Aftertime.com">Security@Aftertime.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Aftertime LLC &nbsp;|&nbsp; <a href="mailto:Security@Aftertime.com">Security@Aftertime.com</a></p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!toggle.contains(e.target) && !links.contains(e.target)) {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
