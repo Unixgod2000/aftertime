@@ -1,0 +1,25 @@
+{
+  "site_title": "Aftertime LLC",
+  "nav_title": "Aftertime LLC",
+  "hero_title": "Aftertime LLC",
+  "hero_subtitle": "Secure IT Solutions\u2009for a more secure environment",
+  "hero_body": "Welcome to Aftertime LLC.\u00a0 We have over 30 years of Information Security experience from desktop support to high-end complex security solution design.\u00a0 We are adept at IT security controls, policy and procedure design, and compliance and regulatory self-audit.",
+  "services": [
+    {
+      "title": "Cloud Computing",
+      "body": "We are versed in Microsoft Azure, Amazon Web Services, and Google Cloud."
+    },
+    {
+      "title": "Security",
+      "body": "We have 30 years of experience working with on-premise system security and storage solutions and have transitioned that knowledge into the latest cloud application, platform, and storage security solutions."
+    },
+    {
+      "title": "Mobility",
+      "body": "We are versed in mobile device management and the tools, processes, and solutions it takes to protect your data from leaving the electronic boundaries of your organization."
+    }
+  ],
+  "cta_heading": "Helping you find the right IT solutions.",
+  "cta_body": "Whether you need assistance with the confidentiality, integrity, or availability of your data, Aftertime is the place to call.",
+  "contact_email": "Security@Aftertime.com",
+  "footer_text": "Aftertime LLC"
+}

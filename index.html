@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aftertime LLC — Secure IT Solutions. Over 30 years of Information Security experience in cloud computing, security, and mobility." />
+  <meta name="description" content="Aftertime LLC — Secure IT Solutions. Over 30 years of Information Security experience." />
   <title>Aftertime LLC — Secure IT Solutions</title>
-
-  <!-- Lato matches the original Google Sites font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- ===================== NAV ===================== -->
+  <!-- NAV -->
   <nav class="site-nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Aftertime LLC</a>
+      <a href="/" class="nav-logo" id="nav-title">Aftertime LLC</a>
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
@@ -29,76 +26,47 @@
     </div>
   </nav>
 
-  <!-- ===================== HERO ===================== -->
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
-      <h1 id="hero-title" class="hero-title">Aftertime LLC</h1>
-      <p class="hero-subtitle">Secure IT Solutions&thinsp;​for a more secure environment</p>
-      <p class="hero-body">
-        Welcome to Aftertime LLC.&nbsp; We have over 30 years of Information Security experience from desktop
-        support to high-end complex security solution design.&nbsp; We are adept at IT security controls,
-        policy and procedure design, and compliance and regulatory self-audit.
-      </p>
+      <h1 id="hero-title" class="hero-title"></h1>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+      <p class="hero-body" id="hero-body"></p>
     </div>
   </section>
 
   <hr class="section-divider" />
 
-  <!-- ===================== SERVICES ===================== -->
+  <!-- SERVICES -->
   <section class="services" aria-label="Our services">
     <div class="services-inner">
-      <div class="services-grid">
-
-        <div class="service-col">
-          <h3>Cloud Computing</h3>
-          <p>We are versed in Microsoft Azure, Amazon Web Services, and Google Cloud.</p>
-        </div>
-
-        <div class="service-col">
-          <h3>Security</h3>
-          <p>
-            We have 30 years of experience working with on-premise system security and storage solutions
-            and have transitioned that knowledge into the latest cloud application, platform, and storage
-            security solutions.
-          </p>
-        </div>
-
-        <div class="service-col">
-          <h3>Mobility</h3>
-          <p>
-            We are versed in mobile device management and the tools, processes, and solutions it takes
-            to protect your data from leaving the electronic boundaries of your organization.
-          </p>
-        </div>
-
+      <div class="services-grid" id="services-grid">
+        <!-- Populated by JS -->
       </div>
     </div>
   </section>
 
   <hr class="section-divider" />
 
-  <!-- ===================== CTA / CONTACT ===================== -->
+  <!-- CTA / CONTACT -->
   <section class="cta-section" id="contact" aria-labelledby="cta-heading">
     <div class="cta-inner">
-      <h2 id="cta-heading" class="cta-heading">Helping you find the right IT solutions.</h2>
-      <p class="cta-body">
-        Whether you need assistance with the confidentiality, integrity, or availability of your data,
-        Aftertime is the place to call.
-      </p>
+      <h2 id="cta-heading" class="cta-heading"></h2>
+      <p class="cta-body" id="cta-body"></p>
       <p class="cta-contact">
         For more information, contact us at
-        <a href="mailto:Security@Aftertime.com">Security@Aftertime.com</a>
+        <a href="#" id="contact-link"></a>
       </p>
     </div>
   </section>
 
-  <!-- ===================== FOOTER ===================== -->
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Aftertime LLC &nbsp;|&nbsp; <a href="mailto:Security@Aftertime.com">Security@Aftertime.com</a></p>
+    <p>&copy; <span id="year"></span> <span id="footer-text">Aftertime LLC</span> &nbsp;|&nbsp; <a href="#" id="footer-email"></a></p>
   </footer>
 
   <script>
-    // Mobile nav toggle
+    // ── Mobile nav ──────────────────────────────────────────
     const toggle = document.getElementById('nav-toggle');
     const links  = document.getElementById('nav-links');
     toggle.addEventListener('click', () => {
@@ -111,8 +79,49 @@
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
-    // Year
+
+    // ── Year ────────────────────────────────────────────────
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Load content from JSON ───────────────────────────────
+    fetch('/_data/content.json')
+      .then(r => r.json())
+      .then(d => {
+        // Nav & page title
+        document.title = d.site_title + ' — Secure IT Solutions';
+        document.getElementById('nav-title').textContent = d.nav_title;
+
+        // Hero
+        document.getElementById('hero-title').textContent    = d.hero_title;
+        document.getElementById('hero-subtitle').textContent = d.hero_subtitle;
+        document.getElementById('hero-body').textContent     = d.hero_body;
+
+        // Services
+        const grid = document.getElementById('services-grid');
+        d.services.forEach(s => {
+          const col = document.createElement('div');
+          col.className = 'service-col';
+          col.innerHTML = `<h3>${s.title}</h3><p>${s.body}</p>`;
+          grid.appendChild(col);
+        });
+
+        // CTA
+        document.getElementById('cta-heading').textContent = d.cta_heading;
+        document.getElementById('cta-body').textContent    = d.cta_body;
+
+        // Contact
+        const email = d.contact_email;
+        const contactLink = document.getElementById('contact-link');
+        contactLink.href        = 'mailto:' + email;
+        contactLink.textContent = email;
+
+        // Footer
+        document.getElementById('footer-text').textContent = d.footer_text;
+        const footerEmail = document.getElementById('footer-email');
+        footerEmail.href        = 'mailto:' + email;
+        footerEmail.textContent = email;
+      })
+      .catch(err => console.error('Could not load content.json:', err));
   </script>
 
 </body>
