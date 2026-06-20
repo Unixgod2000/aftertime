@@ -9,7 +9,7 @@ backend:
   branch: main
   # base_url is set to your OAuth Worker URL after Stage 3.
   # Uncomment and fill in once the Cloudflare Worker is deployed:
-  # base_url: https://YOUR_WORKER_NAME.YOUR_SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.unixgod.workers.dev
 
 # Where uploaded images are stored in the repo
 media_folder: images
